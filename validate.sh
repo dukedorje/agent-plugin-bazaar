@@ -13,8 +13,8 @@ NC='\033[0m'
 ERRORS=0
 WARNINGS=0
 
-error() { echo -e "${RED}ERROR:${NC} $1"; ((ERRORS++)); }
-warn()  { echo -e "${YELLOW}WARN:${NC} $1"; ((WARNINGS++)); }
+error() { echo -e "${RED}ERROR:${NC} $1"; ERRORS=$((ERRORS + 1)); }
+warn()  { echo -e "${YELLOW}WARN:${NC} $1"; WARNINGS=$((WARNINGS + 1)); }
 ok()    { echo -e "${GREEN}OK:${NC} $1"; }
 
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -111,7 +111,7 @@ for PLUGIN_DIR in "${PLUGIN_DIRS[@]}"; do
                 warn "$PLUGIN_NAME: Skill '$SKILL_NAME' missing 'description' in frontmatter"
             fi
 
-            ((SKILL_COUNT++))
+            SKILL_COUNT=$((SKILL_COUNT + 1))
         done
         ok "skills: $SKILL_COUNT found"
     else
@@ -140,7 +140,7 @@ for PLUGIN_DIR in "${PLUGIN_DIRS[@]}"; do
                 warn "$PLUGIN_NAME: Agent '$AGENT_NAME' missing 'description' in frontmatter"
             fi
 
-            ((AGENT_COUNT++))
+            AGENT_COUNT=$((AGENT_COUNT + 1))
         done
         ok "agents: $AGENT_COUNT found"
     fi
