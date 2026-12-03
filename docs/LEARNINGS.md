@@ -2,6 +2,7 @@
 
 Append-only. One line per hard-won fact. Dated, with a file reference.
 
+- 2026-12-03 — `./validate.sh` exits 1 after the first plugin's version line under bash 5.3: `((SKILL_COUNT++))` from 0 evaluates to 0, returns status 1, and `set -e` stops the script with no ERROR printed. It fails the same way at `c448b0e`, so a "validate.sh passes" claim needs the exit code, not the last line. With `X=$((X+1))` every check passes. (`validate.sh`)
 - 2026-11-26 — Review effort is medium. Bare `--blast high` and `challenging` stay on Astra. Fable 5.2 is for schema, deletion, protocol, or durability, still at medium effort. Fable effort high is only `--blast hardest`. `run-wave` is retired; `/run` takes one node; parallel lanes are `orchestrate`. (`plugins/intention/scripts/ladder.py`, `plugins/intention/skills/run/SKILL.md`)
 - 2026-11-12 — **Superseded 2026-11-26 for effort and the bare `high` token.** Architecture review is Astra by default and does not rotate. Fable 5.2 reviews a high blast and drafts the initial architecture only then, or when a human names Fable. Ordinary design is Opus. Ordinary plan consult is Astra, then Opus. (`plugins/intention/references/reviewers.md`, `plugins/intention/scripts/ladder.py`)
 - 2026-11-10 — **Superseded 2026-11-12 for the review default.** High blast and plan consult default to Fable 5.2. Astra is the detail reviewer, next in the rotation and second on plan. (`plugins/intention/scripts/ladder.py`, `plugins/intention/references/ladder.json`)
