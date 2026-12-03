@@ -21,12 +21,14 @@ disagree, the contract wins.
 | Conductor ready-set / persist | `plugins/intention/scripts/conductor.py` |
 | Spawn / prompt-file / stall | plugin `scripts/spawn.py` (from a skill: `../../scripts/spawn.py`; consult: `scripts/consult.py`) |
 | Assignment ladder | `plugins/intention/references/ladder.json` |
+| Shape document skeleton and markings | `plugins/intention/references/shape-doc.md` |
 | Execution habits kept when sprint-exec was removed | `plugins/intention/references/from-sprint-exec.md` |
 
 ## Verb boundaries
 
 | Verb | Produces | Must not |
 |---|---|---|
+| `shape` | One shape document under `docs/shapes/`, from a conversation with the human before there is an intention to split: views, a journey matrix, every statement marked Decided / Direction / Open. Feeds `intend --extract-from`. May record the human's answer to an in-flight change's open question, attributed. | Implement, write SHALLs, write a DAG or beads, scaffold or revise a change, mark its own recommendation Decided |
 | `intend` | A DAG of nodes (change-id / brief / direct fix), rigor, groups, ready-set, decision briefing. Default next is `steer`. `--ask` presents it and stops. “Activate this set” records campaign authority and pauses after contracts. “And run” / “run this whole intention” record that grant and enter `run`. | Implement, write SHALLs, scaffold `docs/sprints/`, `act` under `--ask`, skip steer unless `--go` / autonomous |
 | `steer` | Decision briefing, then menus with recommended first and skip. Residue is bead design/notes, plus `steer.md` if a change dir exists. Default after intend. | Implement, write SHALLs, `/ask` as a verb, fourth store, default `/run` wave, a separate decide-for-me option |
 | `change` | `openspec/changes/<id>/` with banner, journey, deltas. Reads steer residue. | Implement (until ACTIVE), fold, archive |

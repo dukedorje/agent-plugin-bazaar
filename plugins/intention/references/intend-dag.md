@@ -12,11 +12,15 @@ chat. Durable copy is beads. Do not write `.omc/`. SHALLs do not live here.
 Only when `--extract-from` was given. Omit this section if there was
 no flag (blank-page observe still happened).
 
-- From: <bead / epic ids that resolved>
+- From: <bead / epic ids or shape paths that resolved>
 - Unresolved: <ids that did not, or omit if none>
 - Records of action: descriptions, comments, closes, results, edges
   (short; not transcripts)
 - Insight into intent: what those records imply about why
+- Shape: <`docs/shapes/<slug>.md`, only when an item was a shape>
+  - Decided (constraints): …
+  - Direction (candidate nodes): the rows this intention takes
+  - Open (questions or spikes, not build nodes): …
 
 ## Orient
 - Load class: structure-clear | intention-critical | ambiguous

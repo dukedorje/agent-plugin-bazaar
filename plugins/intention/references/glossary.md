@@ -35,6 +35,7 @@ Skill files: `plugins/intention/skills/<verb>/SKILL.md`.
 | [`orchestrate`](../skills/orchestrate/SKILL.md) | A whole intention taken to done. Builder subagents each carry one lane through `run`. The orchestrator decides forks inside the goal, shares facts across lanes, reports decisions in chat, then folds, closes the epic, and gives the campaign `debrief`. |
 | [`consult`](../skills/consult/SKILL.md) | Second opinions from architecture, plan, and thinking readers. Stdin in, JSON opinions out. No intend node, and no review file under the change. |
 | [`break`](../skills/break/SKILL.md) | An attacker's read. Try to break the change, design, or landed system and report the holes, with evidence. Does not accept a review and does not gate `act`. |
+| [`shape`](../skills/shape/SKILL.md) | The stage before `intend`. An architecture conversation with the human that ends in one document under `docs/shapes/`: views, a journey matrix, and every statement marked Decided, Direction, or Open. `intend --extract-from <shape>` reads it. No DAG, no change, no code. |
 | [`setup`](../skills/setup/SKILL.md) | A repo ready for Intention: `bd`, the `node` issue type, the `openspec/` skeleton, scratch dirs gitignored, and an agent pointer. `--check` reports only. Once per repo. |
 
 ## Dispatch, no skill file

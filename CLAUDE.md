@@ -102,6 +102,7 @@ Only skills that exist on disk. Dropped 2026-07-28 names are in
 
 | Skill | Description |
 |-------|-------------|
+| `shape` | Before `intend`: architecture conversation with the human, ending in `docs/shapes/<slug>.md` (views, journey matrix, Decided / Direction / Open). No DAG, no change, no code. `intend --extract-from <shape>` reads it |
 | `intend` | Observe, orient, split a DAG. Default next is `steer`. `--ask` / “run it by me”: show the plan, do not act. “Activate this set” records a campaign grant. `--go` / `--autonomous` skip the steer pause |
 | `steer` | Decision briefing, then menus with recommended, skip. Default after intend, before change |
 | `change` | OpenSpec-lite proposal + deltas |

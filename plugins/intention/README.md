@@ -8,7 +8,8 @@ Plus `brief` / `debrief` (disposable), `status` / `map` (observe), `run`
 (campaign; takes waves when two+ disjoint writes are ready), `orchestrate`
 (hand off the whole intention; builders run the lanes), `consult` (second
 opinion, no intend node), `break` (attacker's read; does not gate `act`),
-`demo` (try a landed act). `steer` is the
+`demo` (try a landed act), `shape` (architecture conversation before
+there is an intention; ends in `docs/shapes/<slug>.md`). `steer` is the
 default next after `intend` (not a `/run` wave; not `/ask`). Every verb
 is listed in the [glossary of commands](references/glossary.md). The
 between-turn choice is the [Jev prompt](references/jev-next.md). Canonical
@@ -20,6 +21,8 @@ without a plugin install.
 
 | You want | Say / run |
 |---|---|
+| Talk an architecture or a trade-off through before there is a goal to split | `shape` / “let's discuss this as architects” → `docs/shapes/<slug>.md` |
+| Build a row of a shape | `intend --extract-from docs/shapes/<slug>.md …` |
 | Work out a plan, then show me | “work out a plan then run it by me” or `intend --ask …` (default after intend is already `steer`) |
 | Prime yourself after a context switch | `map` (Decision briefing) or `steer` |
 | Give architecture / direction on the current DAG | `steer` (briefing, then menus: recommended, skip) |

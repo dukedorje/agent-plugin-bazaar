@@ -7,7 +7,8 @@ description: >
   this", or when asked to intend / plan work without a sprint factory.
   Also when asked to work out a plan, run it by me, show me first, or
   plan then advise/ask before acting. Default next is steer (decision
-  briefing, then menus). --extract-from names beads/epics to read first.
+  briefing, then menus). --extract-from names beads/epics or a shape
+  document to read first.
   Optional gates: --plan --advise --ask --go --autonomous.
 user-invocable: true
 argument-hint: "[--extract-from <items>] [--plan] [--advise] [--ask] [--go] [--autonomous] <intention>"
@@ -34,6 +35,13 @@ Read the citation table in `shared.md` from disk. Do not paste those files.
    `docs/LEARNINGS.md`. Who is available (human, which harnesses).
    No flag keeps this blank-page observe; the run is not rejected for
    lacking extract-from. Dossier ids wait on `add-intend-extract-dossier`.
+   An item may be a **shape** path (`docs/shapes/<slug>.md`, written by
+   `shape`). Read the whole file, matrix first. Report its Decided
+   statements as constraints, its Direction rows as candidate nodes,
+   and its Open rows as questions. The DAG may not contradict a
+   Decided statement. An Open row is a steer question or a spike,
+   never a build node. The intention cites the shape path
+   (`../../references/shape-doc.md`). Do not edit the shape from here.
 2. **Orient.** Load class × blast × lifecycle → rigor for the *highest*
    node. If you cannot name the capability, stay here.
 3. **Skip?** Restore / typo / pin / comment / test-for-existing → print
