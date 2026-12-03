@@ -49,4 +49,5 @@ Skill files: `plugins/intention/skills/<verb>/SKILL.md`.
 Phrase-to-command map: [plugin README](../README.md#say-this).
 
 Between turns, the next command is a Jev choice over the legal transitions:
-[jev-next.md](jev-next.md).
+[jev-next.md](jev-next.md). After a send-back, the conductor alone asks
+[jev-residue.md](jev-residue.md) whether the owed boxes are residue.

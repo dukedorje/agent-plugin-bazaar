@@ -14,6 +14,7 @@ ADVISE_RE = re.compile(
     re.I,
 )
 READER_RE = re.compile(r"^>\s*\*\*READER:\*\*\s*\S+", re.I)
+RESIDUE_RE = re.compile(r"^>\s*\*\*RESIDUE:\*\*\s*closed\b", re.I)
 RIGOR_RE = re.compile(
     r"\*\*Rigor:\*\*\s*(architecture|instrument|change|brief|vibe)\b",
     re.I,
@@ -59,6 +60,23 @@ def _verdict_in(text: str) -> tuple[str | None, bool]:
         if READER_RE.match(stripped):
             has_reader = True
     return verdict, has_reader
+
+
+def _residue_closed(text: str) -> bool:
+    for line in text.splitlines()[:40]:
+        if RESIDUE_RE.match(line.strip()):
+            return True
+    return False
+
+
+def _earlier_accept(files: list[Path], latest: Path) -> bool:
+    for path in files:
+        if path == latest:
+            break
+        local, reader = _verdict_in(path.read_text(encoding="utf-8"))
+        if local in ACCEPTING and reader:
+            return True
+    return False
 
 
 def latest_advise_review(change_dir: Path) -> tuple[str | None, Path | None]:
@@ -112,7 +130,23 @@ def needs_advise(change_dir: Path) -> bool:
         for line in tasks.read_text(encoding="utf-8").splitlines()
     ):
         return True
-    return last_advise_verdict(change_dir) not in ACCEPTING
+    verdict, path = latest_advise_review(change_dir)
+    if verdict in ACCEPTING:
+        return False
+    # A later all-residue send-back does not throw away an earlier
+    # accept. No earlier accept means the line is ignored.
+    if (
+        verdict == "send-back"
+        and path is not None
+        and _residue_closed(path.read_text(encoding="utf-8"))
+    ):
+        reviews = sorted(
+            (p for p in (change_dir / "reviews").iterdir() if p.is_file() and p.name.endswith(".md")),
+            key=review_sort_key,
+        )
+        if _earlier_accept(reviews, path):
+            return False
+    return True
 
 
 def needs_advise_ids(openspec: Path) -> list[str]:

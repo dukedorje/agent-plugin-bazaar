@@ -89,6 +89,11 @@ unrelated ASK/EYES work.
    Not “we just activated these.” Not `design.md` / `tasks.md`
    in the first brief.
 
+   The packet tells the reader: a nit belongs in the body of an
+   accept. A send-back whose boxes are all wording, pointers, fixture
+   names, or examples is a failed review. A send-back has to name a
+   rule, a gate order, a durability claim, or a threat that changed.
+
    Packet sets `role: reader` (spawn.py keys the reader brief on
    it; `change_id` alone is an act packet). `constraints.paths` is
    the review dir (and `tasks.md`
@@ -131,10 +136,38 @@ unrelated ASK/EYES work.
 6. **Send-back** adds owed boxes on `tasks.md` (reader writes
    those too). Does not flip the banner. **Accept** (with
    `READER:`) unblocks `act`.
-7. **Signed result:**
+7. **Eject.** Before another reader is spawned, classify the owed
+   boxes. Run `scripts/jev_residue.py --call` with the invariant,
+   every box, and any box the author disputes.
+   `scripts/jev_next.py` does not make this call. A flat lead, a
+   malformed answer, a missing invariant, or an HTTP failure is
+   `read-again`. Failure never rolls forward.
+
+   - `read-again` is material: same reader, one more read. Two
+     material send-backs may be amended and re-read. The third is
+     not spawned. Park ASK as `PUNT: material cap`. The human
+     decides the disagreement. Wording on which both sides agree is
+     residue, not a third read.
+   - `roll-forward` is binding unless the human objects. It keeps an
+     earlier accept that has `READER:`. The author applies the boxes,
+     appends `applied, not re-read` under that accept, and does not
+     add `Fresh advise after preparation`. The conductor writes
+     `> **RESIDUE:** closed` in the first 40 lines of the send-back
+     file. `needs_advise` then stays clear. The conductor does not
+     write `**ADVISE:** accept`.
+   - `roll-forward` with no earlier accept does not invent one. One
+     short return goes to the same reader: accept with the nits in
+     the body, or name the rule, gate, durability claim, or threat
+     that changed. That return is not a fresh blind read and does
+     not reset the material cap. If the reader still lists only
+     residue, park ASK. Do not write an accept.
+   - The author disputing a residue box makes that box material, once.
+
+8. **Signed result:**
    - accept → `disposition: pass`
    - send-back → `disposition: task-red` (not infra)
-8. **Stop.** Do not implement the notes (`change` amends). Do
+   - residue closed on top of an earlier accept → `disposition: pass`
+9. **Stop.** Do not implement the notes (`change` amends). Do
    not fold. Do not `act`. If `design.md` still has
    `## Unverified hypotheses`, say in one line that `run` spikes
    them before act (`../../references/from-sprint-exec.md`). Leave
@@ -148,5 +181,7 @@ qualitatively; no sole-author accept (ADR-005).
 
 `ready.py` reports `needs_advise` when an ACTIVE BUILD
 architecture or instrument change has no accepting advise with
-`READER:` (or last is send-back). `act` must not dispatch those
-write nodes until that accept lands.
+`READER:` (or last is send-back). A send-back marked
+`> **RESIDUE:** closed` does not, when an earlier accept has
+`READER:`. `act` must not dispatch those write nodes until that
+accept lands.

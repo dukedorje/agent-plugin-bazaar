@@ -12,7 +12,9 @@ opinion, no intend node), `break` (attacker's read; does not gate `act`),
 there is an intention; ends in `docs/shapes/<slug>.md`). `steer` is the
 default next after `intend` (not a `/run` wave; not `/ask`). Every verb
 is listed in the [glossary of commands](references/glossary.md). The
-between-turn choice is the [Jev prompt](references/jev-next.md). Canonical
+between-turn choice is the [Jev prompt](references/jev-next.md). After a
+send-back, only the conductor asks [whether it is residue](references/jev-residue.md).
+Canonical
 skill files live here. In this repo, `.agents/skills/<name>` is a
 symlink at each skill so Grok, Hermes, and Prime load the same files
 without a plugin install.

@@ -428,6 +428,38 @@ def test_blind_take_does_not_mask_accept() -> None:
         expect(needs_advise(change) is False, "blind take masked the accept")
 
 
+def test_residue_closed_keeps_earlier_accept() -> None:
+    """A later all-residue send-back does not throw away an accept."""
+    with tempfile.TemporaryDirectory() as td:
+        change = _arch_change(Path(td))
+        reviews = change / "reviews"
+        reviews.mkdir()
+        (reviews / "2026-11-01-advise.md").write_text(
+            "> **ADVISE:** accept\n> **READER:** astra-arch-review\n",
+            encoding="utf-8",
+        )
+        (reviews / "2026-11-02-advise.md").write_text(
+            "> **ADVISE:** send-back\n> **READER:** astra-arch-review\n"
+            "> **RESIDUE:** closed\n",
+            encoding="utf-8",
+        )
+        expect(last_advise_verdict(change) == "send-back", last_advise_verdict(change))
+        expect(needs_advise(change) is False, "residue reopened advise")
+
+
+def test_residue_without_accept_still_needs_advise() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        change = _arch_change(Path(td))
+        reviews = change / "reviews"
+        reviews.mkdir()
+        (reviews / "2026-11-02-advise.md").write_text(
+            "> **ADVISE:** send-back\n> **READER:** astra-arch-review\n"
+            "> **RESIDUE:** closed\n",
+            encoding="utf-8",
+        )
+        expect(needs_advise(change) is True, "residue invented an accept")
+
+
 def test_advise_gate() -> None:
     with tempfile.TemporaryDirectory() as td:
         repo = Path(td)
@@ -716,6 +748,8 @@ def main() -> int:
         test_re_advise_ten_beats_two,
         test_advise_sendback_sorts_before_accept,
         test_blind_take_does_not_mask_accept,
+        test_residue_closed_keeps_earlier_accept,
+        test_residue_without_accept_still_needs_advise,
         test_advise_gate,
     ]
     failed = 0

@@ -72,7 +72,11 @@ use the procedure below after reconciling the inputs.
    `## Unverified hypotheses` with one bullet each (id, claim,
    confidence, verification, synthesis path). `run` spikes it before
    act. Do not start it here and do not ask when.
-10. **Stop.** Do not implement unless ACTIVE BUILD (or vibe/brief write
+10. **One order before the first advise.** A contract that states
+    per-route steps also states one uniform order and a table of what
+    stays true on each path. Write that before the first `advise`.
+    This is a writing rule. It is not a second review.
+11. **Stop.** Do not implement unless ACTIVE BUILD (or vibe/brief write
    already granted). Do not fold. Handoff: `act` after activation,
    `fold` after act has landed. An open spike list runs as a spike
    stage before that act; it is not a steer fork.

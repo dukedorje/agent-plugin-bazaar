@@ -26,6 +26,7 @@ REQUIRED_REFS = (
     "glossary.md",
     "transitions.json",
     "jev-next.md",
+    "jev-residue.md",
     "transition-log.md",
 )
 

@@ -6,7 +6,9 @@ for every option, and `confidence`. The harness may still be told anything:
 `other` is always legal.
 
 Model: `jev-1.13.0`. One `system_one` request. Do not send a stock command
-when the harness is waiting on a person.
+when the harness is waiting on a person. This prompt picks the next
+slash only. Whether a send-back is residue is
+[jev-residue.md](jev-residue.md), and only the conductor asks it.
 
 ## Name the state
 
