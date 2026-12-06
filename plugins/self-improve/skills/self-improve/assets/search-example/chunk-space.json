@@ -1,0 +1,9 @@
+{
+  "reference": "python3 toy.py",
+  "candidate": "python3 toy.py --chunk {chunk}",
+  "check": "sh check.sh {chunk} ''",
+  "params": {"chunk": [64, 1024, 16384, 262144]},
+  "metric": {"unit": "ms", "direction": "lower", "label": "wall time"},
+  "strategy": "halving",
+  "budget": {"rounds": 3, "max_rounds": 9, "keep": 0.5, "timeout_s": 60}
+}

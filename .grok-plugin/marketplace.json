@@ -26,6 +26,13 @@
       "category": "integrations",
       "version": "0.1.1",
       "source": { "type": "local", "path": "./plugins/metacoding" }
+    },
+    {
+      "name": "self-improve",
+      "description": "Verified improvement loop for any measurable metric in any repo: change one thing or search a parameter space, prove behavior is preserved, beat a paired noise-floor gate, promote, chart.",
+      "category": "productivity",
+      "version": "0.1.0",
+      "source": { "type": "local", "path": "./plugins/self-improve" }
     }
   ]
 }

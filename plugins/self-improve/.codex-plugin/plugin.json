@@ -1,0 +1,26 @@
+{
+  "name": "self-improve",
+  "version": "0.1.0",
+  "description": "Verified improvement loop for any measurable metric in any repo, with parameter search, a paired noise-floor gate, and Lean-checked equivalence.",
+  "author": {
+    "name": "Duke Jones",
+    "url": "https://github.com/dukejones"
+  },
+  "repository": "https://github.com/dukejones/agent-plugin-bazaar",
+  "license": "MIT",
+  "keywords": ["optimization", "benchmark", "lean", "verification", "parameter-search"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Verified Improvement",
+    "shortDescription": "Optimize a measurable metric with proof that behavior is preserved.",
+    "longDescription": "Profile to choose a target, change one thing or search a parameter space for the best values, check behavior with real runs, a mutation test and a Lean proof, and accept only what beats a paired benchmark gate above the measured noise floor. Every pass ends with a chart.",
+    "developerName": "Duke Jones",
+    "category": "Productivity",
+    "capabilities": ["Write", "Analysis"],
+    "defaultPrompt": [
+      "Find the slowest phase of this program and run a verified improvement loop on it.",
+      "Search for the best value of this setting and verify the winner.",
+      "Price this required change with a cost check."
+    ]
+  }
+}

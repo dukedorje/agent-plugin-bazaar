@@ -1,0 +1,8 @@
+{
+  "reference": "python3 toy.py",
+  "candidate": "python3 toy.py --chunk {chunk} --skip {skip}",
+  "check": "sh check.sh {chunk} {skip}",
+  "params": {"chunk": [64, 65536], "skip": ["", "a", "a,b", "d"]},
+  "strategy": "coordinate",
+  "budget": {"rounds": 3, "max_rounds": 6, "timeout_s": 60}
+}

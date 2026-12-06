@@ -1,0 +1,13 @@
+{
+  "name": "self-improve",
+  "version": "0.1.0",
+  "description": "Verified improvement loop for any measurable metric in any repo: profile, change one thing or search a parameter space, prove behavior is preserved (differential runs, mutation, Lean), beat a paired benchmark gate above the noise floor, promote, chart.",
+  "author": {
+    "name": "Duke Jones",
+    "url": "https://github.com/dukejones"
+  },
+  "repository": "https://github.com/dukejones/agent-plugin-bazaar",
+  "license": "MIT",
+  "keywords": ["optimization", "benchmark", "lean", "verification", "parameter-search", "tuning", "performance"],
+  "skills": "./skills/"
+}

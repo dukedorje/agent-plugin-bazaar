@@ -44,6 +44,7 @@ How to use them — “run it by me”, current DAG, ready vs beads, `/run` (rol
 | [intention](plugins/intention/) | intend, steer, change, advise, act, fold, brief, debrief, map, status, run — intention to a running system | productivity |
 | [morphist-tools](plugins/morphist-tools/) | PRD, vision, research, beads bridges. `/sprint-plan` is **parked** (named factory through architecture, then `intend`) | productivity |
 | [metacoding](plugins/metacoding/) | Typed code-graph for blast radius, callers, same-role queries. MCP + skill. Prefer harness LSP for live types. | integrations |
+| [self-improve](plugins/self-improve/) | Optimize any measurable metric in any repo — one change, a parameter search, or a cost check — with differential runs, mutation, Lean proof, and a paired noise-floor gate | productivity |
 
 ## Creating a Plugin
 

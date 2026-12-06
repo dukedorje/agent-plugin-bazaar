@@ -1,0 +1,9 @@
+{
+  "reference": "python3 toy.py --chunk 65536",
+  "candidate": "python3 toy.py --chunk 65536 --skip {skip}",
+  "check": "sh check.sh 65536 {skip}",
+  "params": {"skip": {"subset": ["a", "b", "c", "d"], "join": ","}},
+  "metric": {"unit": "ms", "direction": "lower", "label": "wall time"},
+  "strategy": "greedy-subset",
+  "budget": {"rounds": 5, "timeout_s": 60}
+}

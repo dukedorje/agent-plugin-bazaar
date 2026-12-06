@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "target": "sum-of-odd-numbers",
+  "claim": "For every natural n the Lean candidate equals the recursive Lean reference. Python-to-Lean correspondence is sampled.",
+  "commands": {
+    "differential": ["python3", "compare.py"],
+    "mutation": ["python3", "compare.py", "mutation"],
+    "proof": ["lean", "+leanprover/lean4:v4.35.0", "-DwarningAsError=true", "Squares.lean"]
+  }
+}

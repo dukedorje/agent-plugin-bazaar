@@ -36,6 +36,15 @@
       "category": "integrations",
       "keywords": ["code-graph", "mcp", "callers", "ctkr", "static-analysis", "grok", "blast-radius"],
       "license": "MIT"
+    },
+    {
+      "name": "self-improve",
+      "source": "./plugins/self-improve",
+      "description": "Verified improvement loop for any measurable metric in any repo: change one thing or search a parameter space, prove behavior is preserved, beat a paired noise-floor gate, promote, chart.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": ["optimization", "benchmark", "lean", "verification", "parameter-search", "tuning", "performance"],
+      "license": "MIT"
     }
   ]
 }
