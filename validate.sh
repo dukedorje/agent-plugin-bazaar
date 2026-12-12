@@ -208,6 +208,11 @@ if bash "$REPO_ROOT/scripts/test-ladder.sh"; then
 else
     error "act ladder failed"
 fi
+if python3 "$REPO_ROOT/plugins/intention/scripts/test-delegation-report.py"; then
+    ok "delegation report"
+else
+    error "delegation report failed"
+fi
 if python3 "$REPO_ROOT/scripts/test-export-graph.py"; then
     ok "taskmaster graph export"
 else

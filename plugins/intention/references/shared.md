@@ -86,3 +86,10 @@ A group is an agent. Same packet, one signed result.
 At `change` · `architecture` · `instrument`, `capability` is required and
 is a directory name under `openspec/specs/` (or an id the change is ADDing).
 `python3 docs/contracts/validate.py` is the schema check.
+
+## Delegation evidence
+
+Before assigning critical tests or an architectural inventory, and when
+judging delegated work, load [delegation evidence](delegation-evidence.md).
+Include the applicable proof in the packet, check it before accepting, and
+record the outcome once per assignment on the owning bead.
