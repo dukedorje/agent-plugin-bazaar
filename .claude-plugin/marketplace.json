@@ -45,6 +45,26 @@
       "category": "productivity",
       "keywords": ["optimization", "benchmark", "lean", "verification", "parameter-search", "tuning", "performance"],
       "license": "MIT"
+    },
+    {
+      "name": "akii-seo-ai-search-optimizer",
+      "source": {
+        "source": "github",
+        "repo": "akii-technologies-ltd/akii-seo-ai-search-optimizer",
+        "ref": "v3.0.4",
+        "sha": "1b58d4f1cd9795460d896c2e57666dd4bbf2a5e8"
+      },
+      "description": "Claude Code plugin for technical SEO audits, structured data, content planning, and link checks.",
+      "version": "3.0.4",
+      "category": "productivity",
+      "keywords": [
+        "seo",
+        "aeo",
+        "geo",
+        "structured-data",
+        "technical-seo"
+      ],
+      "license": "MIT"
     }
   ]
 }
